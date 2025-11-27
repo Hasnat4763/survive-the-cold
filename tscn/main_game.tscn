@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://csjqnns8uf13"]
+
+[ext_resource type="PackedScene" uid="uid://drm7pfyqm6ejd" path="res://player.tscn" id="1_m3dfo"]
+[ext_resource type="PackedScene" uid="uid://bepcil15lbbcw" path="res://tscn/furnace.tscn" id="2_a3k1g"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a3k1g"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_eq12k"]
+distance = -657.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_u4t67"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t6c1r"]
+normal = Vector2(0, 1)
+distance = -2.0
+
+[node name="main_game" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_m3dfo")]
+position = Vector2(622, 245)
+
+[node name="furnace" parent="." instance=ExtResource("2_a3k1g")]
+position = Vector2(956, 180)
+
+[node name="worldborder" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="worldborder"]
+shape = SubResource("WorldBoundaryShape2D_a3k1g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="worldborder"]
+position = Vector2(0, -9)
+shape = SubResource("WorldBoundaryShape2D_eq12k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="worldborder"]
+position = Vector2(1152, 468)
+shape = SubResource("WorldBoundaryShape2D_u4t67")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="worldborder"]
+position = Vector2(1118, 2)
+shape = SubResource("WorldBoundaryShape2D_t6c1r")
